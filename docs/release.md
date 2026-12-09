@@ -18,6 +18,14 @@ The script publishes self-contained desktop and server binaries, assets and thir
 
 Cross-published Linux x64 and macOS ARM64 portable packages were generated locally. When extracting a Windows-created ZIP on Unix, restore executable permissions with `chmod +x NusantaraFishing.Desktop server/NusantaraFishing.Server` before launching from a terminal. This is not a substitute for OS-specific installer validation.
 
+## Android
+
+```powershell
+powershell -NoProfile -File tools/publish-android.ps1 -VersionCode <next-code>
+```
+
+It builds the Play bundle (AAB: arm64 + x86_64) and an arm64 side-load APK in `artifacts/packages/android-<code>-<time>/`, with the store graphics and a SHA-256 manifest. The upload key comes from `NFM_ANDROID_KEYSTORE`, `NFM_ANDROID_KEY_ALIAS`, `NFM_ANDROID_STORE_PASS` and `NFM_ANDROID_KEY_PASS`, and the keystore must live outside the repository. The full procedure, the Play Console checklist and the listing text are in the [Android guide](en/android.md) / [panduan Android](id/android.md) and `assets/store/play/listing.md`.
+
 ## Signing
 
 Windows builds are unsigned unless a real trusted code-signing certificate is supplied:
@@ -37,6 +45,8 @@ The hook uses Windows SDK signtool, SHA-256 and RFC3161 timestamping, then verif
 - [x] Original audio mixing, English settings screen and water/environment GPU smoke.
 - [x] Single-adapter performance captures and asset/dependency inventory.
 - [ ] Linux and macOS native rendering, audio, input and packaged-host runtime tests.
+- [x] Android release AAB/APK build and signing pipeline; release APK installed and played on one Mali tablet (touch, fishing, pause/resume).
+- [ ] Android: real upload key, Play Console internal test and pre-launch report, phone layouts, playable frame rate on entry-level GPUs.
 - [ ] Broader hardware, physical controllers, long sessions and independent balance/usability playtests.
 - [ ] Trusted Windows signing; macOS bundle signing/notarization; clean-machine installation.
 - [ ] Owner confirmation of Rodin redistribution terms and repository-wide license selection.

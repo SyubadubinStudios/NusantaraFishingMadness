@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Android host for Play Store (AAB) and side-loading (APK). Not part of NusantaraFishingMadness.slnx
+    because it needs the `android` workload; build it with tools/publish-android.ps1, which keeps the
+    Android lock files under obj/ (a plain `dotnet publish` here would add Android runtimes to the
+    committed Core/Client lock files).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>NusantaraFishing.Android</RootNamespace>
+    <ApplicationId>com.syubadubin.nusantarafishing</ApplicationId>
+    <ApplicationTitle>Nusantara Fishing</ApplicationTitle>
+    <!-- Play requires a new, higher versionCode for every upload: pass -p:AndroidVersionCode=N. -->
+    <AndroidVersionCode Condition="'$(AndroidVersionCode)' == ''">3</AndroidVersionCode>
+    <ApplicationVersion>$(AndroidVersionCode)</ApplicationVersion>
+    <ApplicationDisplayVersion>$(Version.Split('-')[0])</ApplicationDisplayVersion>
+    <!-- ThreeNet ships 64-bit Android cores only; Play requires 64-bit support. -->
+    <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
+    <AndroidPackageFormat Condition="'$(AndroidPackageFormat)' == ''">aab</AndroidPackageFormat>
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+    <!-- Partial trimming only touches assemblies marked trimmable (BCL, Avalonia); the game's own
+         reflection users (ReactiveUI bindings, System.Text.Json saves) are kept whole. Release builds
+         are AOT-compiled for frame-time stability. -->
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <!-- Marshal methods drop the JNI registration of Avalonia's generic Application base on clean builds
+         (UnsatisfiedLinkError: AvaloniaAndroidApplication_1.n_onCreate). -->
+    <AndroidEnableMarshalMethods>false</AndroidEnableMarshalMethods>
+    <AndroidUseAssemblyStore>true</AndroidUseAssemblyStore>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+  </PropertyGroup>
+
+  <!-- Release signing. Values come from the environment (see docs/android.md); never commit the keystore. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release' and '$(NFM_ANDROID_KEYSTORE)' != ''">
+    <AndroidKeyStore>true</AndroidKeyStore>
+    <AndroidSigningKeyStore>$(NFM_ANDROID_KEYSTORE)</AndroidSigningKeyStore>
+    <AndroidSigningKeyAlias>$(NFM_ANDROID_KEY_ALIAS)</AndroidSigningKeyAlias>
+    <AndroidSigningStorePass>env:NFM_ANDROID_STORE_PASS</AndroidSigningStorePass>
+    <AndroidSigningKeyPass>env:NFM_ANDROID_KEY_PASS</AndroidSigningKeyPass>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NusantaraFishing.Client\NusantaraFishing.Client.csproj" />
+    <PackageReference Include="Avalonia.Android" Version="12.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AndroidAsset Include="../../assets/models/**/*" LogicalName="content/models/%(RecursiveDir)%(Filename)%(Extension)" />
+    <AndroidAsset Include="../../assets/textures/**/*" LogicalName="content/textures/%(RecursiveDir)%(Filename)%(Extension)" />
+    <AndroidAsset Include="../../assets/audio/**/*" LogicalName="content/audio/%(RecursiveDir)%(Filename)%(Extension)" />
+    <AndroidAsset Include="../../assets/art/**/*" Exclude="../../assets/art/*.ico;../../assets/art/*.icns" LogicalName="content/art/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

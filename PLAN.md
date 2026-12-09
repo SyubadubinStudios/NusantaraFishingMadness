@@ -74,6 +74,17 @@ Catalog coverage is not full design fidelity. See [design alignment](docs/design
 - [x] Rodin undergrowth, banana plant and macaque; Blender-rigged macaque Walk/Idle; monitor lizards that bask and swim; villagers on banks; island and cliff cascades with flowing ribbons, churning foam, ripples and mist.
 - [ ] Wind-driven vertex bending of individual fronds (currently whole-plant bending), terrain-aware wildlife avoidance and interactions with the player.
 
+### Android dan Google Play / Android and Google Play
+
+- [x] Shared `NusantaraFishing.Client` library (game view, world, audio, settings) used by the desktop window and the Android single-view host; desktop behavior unchanged.
+- [x] Android host (API 26+, arm64/x86_64, Vulkan required): first-run content unpacking, private saves with backup rules, pause/resume save, AudioTrack output, immersive landscape layout.
+- [x] Touch controls: virtual joystick, cast/hold-to-reel, ability, jump, board, zoom, collapsible side panel; LAN co-op join from phones.
+- [x] Release AAB (arm64 + x86_64) and side-load APK via `tools/publish-android.ps1`, upload-key signing from environment variables, SHA-256 manifest; launcher/adaptive icons, Play icon, feature graphic and device screenshots.
+- [x] Bilingual Android guide, Play listing text, Data safety / content rating answers and privacy policy.
+- [ ] Mobile scene profile (fewer ambient actors/vegetation, LOD, cheaper `IslandWorld.Update`) and a faster presentation path than per-frame GPU readback; measured 5 FPS on an entry-level Mali tablet.
+- [ ] Phone-sized layout validation, mobile wording for keyboard hints, Android 12+ predictive back, measurements on mid-range/high-end GPUs.
+- [ ] Owner tasks: real upload keystore, hosted privacy policy URL with contact address, Play Console account, internal testing track and pre-launch report.
+
 ### Release work / Pekerjaan rilis
 
 - [x] Initial Intel UHD 620/DX12 profile: allocations, readbacks, first-load time, draw calls, frame percentiles and asset hashes/budgets; reports in `docs/performance/`.

@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-    Input[Keyboard / controller / pointer] --> UI[Avalonia MainWindow]
+    Input[Keyboard / controller / pointer / touch] --> UI[Avalonia GameView in Client]
     UI --> Local[Local GameSession]
     UI --> Client[CoopClient]
     Client --> HTTP[ASP.NET Core server]
@@ -14,6 +14,8 @@ flowchart LR
     UI --> World[IslandWorld / ThreeNet]
     World --> GPU[wgpu / GPU readback / Avalonia bitmap]
 ```
+
+**Hosts:** `NusantaraFishing.Desktop` places the shared `GameView` in a window; `NusantaraFishing.Android` shows it as the single activity view, adds touch controls and unpacks assets on first run (see [Android](en/android.md)).
 
 **ID:** Core bebas dependensi GPU/UI. Desktop menggunakan GameSession lokal atau snapshot server; keduanya tidak berjalan bersamaan untuk progres yang sama. Server hanya menerima input dan aksi, bukan impor kekayaan lokal.
 

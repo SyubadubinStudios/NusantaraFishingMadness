@@ -1,4 +1,4 @@
-using NusantaraFishing.Desktop;
+using NusantaraFishing.Client;
 
 namespace NusantaraFishing.Desktop.Tests;
 

@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/NusantaraFishing.Client/NusantaraFishing.Client.csproj" />
     <Project Path="src/NusantaraFishing.Core/NusantaraFishing.Core.csproj" />
     <Project Path="src/NusantaraFishing.Desktop/NusantaraFishing.Desktop.csproj" />
     <Project Path="src/NusantaraFishing.Server/NusantaraFishing.Server.csproj" />

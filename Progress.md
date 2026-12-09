@@ -5,6 +5,45 @@ Created by Ariana Mischa Fadhila of Syubadubin Studios.
 
 ## Implemented and verified locally
 
+## Android installer and Play package / Installer Android dan paket Play - 2026-12-09
+
+- **EN:** The game view moved into a shared `NusantaraFishing.Client` library used by the desktop window and a new Android host. On Android the game unpacks its content on first run, saves to private storage (included in Android backup), saves on pause and resumes, plays audio through an `AudioTrack`, and has touch controls: a joystick, cast/hold-to-reel, ability, jump, board, zoom and a collapsible panel. ThreeNet was updated to 0.12.3. `tools/publish-android.ps1` builds a signed AAB and APK. Store graphics, a bilingual guide, the listing text, Data safety answers and the privacy policy are in `assets/store/play/` and `docs/{en,id}/`.
+- **ID:** Tampilan game dipindah ke pustaka bersama `NusantaraFishing.Client` yang dipakai jendela desktop dan host Android baru. Di Android, game membongkar konten saat pertama dibuka, menyimpan progres di penyimpanan privat (ikut cadangan Android), menyimpan saat dijeda lalu melanjutkan permainan, memutar audio lewat `AudioTrack`, dan memiliki kontrol sentuh: joystick, lempar/tahan untuk tarik, kemampuan, lompat, naik perahu, zoom dan panel yang bisa dilipat. ThreeNet diperbarui ke 0.12.3. `tools/publish-android.ps1` membuat AAB dan APK bertanda tangan. Grafik toko, panduan dua bahasa, teks listing, jawaban keamanan data dan kebijakan privasi ada di `assets/store/play/` dan `docs/{en,id}/`.
+
+Fixes found during device testing:
+
+- the Android dispatcher timer starved, so the mobile loop now uses `RequestAnimationFrame`;
+- a hidden indeterminate progress bar kept the dispatcher busy;
+- `adb` taps were ignored because Avalonia dropped touches with an unknown tool type;
+- SkiaSharp's static constructor raised a `LockRecursionException`;
+- ThreeNet's native audio and gamepad crashed with "android context was not initialized";
+- marshal methods broke JNI registration;
+- AppCompat theme fixes were needed.
+
+Validation:
+
+- **Desktop**: locked restore and Release build passed; **88 tests passed** (81 Core, 7 Desktop).
+- **Android**, on a Huawei AGS6-W09 tablet (Android 10, Mali, Vulkan 1.1, 1920×1200):
+  - The release-signed APK, signed with a throwaway test key, installed fresh and unpacked its content.
+  - Rendering worked at Pantai Selatan.
+  - Touch worked: the ☰ panel, page navigation, joystick drag, cast → bite → hold-to-reel, and a boss-requirement message.
+  - Background and resume continued the session.
+- **Packages**:
+  - The AAB is 166 MB, with signatures verified by `jarsigner`. The APK is 172 MB, verified by `apksigner`, with versionCode/versionName read through `aapt2`.
+  - Packaging leaves the committed lock files unchanged.
+
+Performance on that tablet:
+
+| Measure | Value |
+|---|---|
+| Frame rate | **5–5.5 FPS** at 30 % render scale (2.6 FPS at 50 %) |
+| Render, including GPU readback | ~130–145 ms per frame |
+| Renderer CPU | ~8 ms |
+| `IslandWorld.Update` | ~35–45 ms |
+| Scene | ~440–540k triangles, 115–190 draws |
+
+The game is playable for menus and fishing but not smooth for sailing. The mobile scene profile, phone layouts and other GPUs remain open in PLAN.md. No real upload key, Play Console upload or hosted privacy policy exists yet.
+
 ## Kraken party requirement / Syarat party Kraken - 2026-10-17
 
 - **EN:** Kraken now requires two ready online players in the same room and Raja Ampat, aboard boats with the existing equipment/catch requirements. Each player must explicitly challenge the boss. Combat pauses while fewer than two participants remain connected, including before a partner joins; the three-minute deadline continues. Local solo attempts and unsuitable/off-region/disconnected partners are rejected. Other regional bosses retain solo play. The UI explains the requirement in ID/EN.

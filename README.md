@@ -22,6 +22,8 @@ An Indonesian fishing adventure with authored biome layouts, living environments
 | macOS 15+ Apple Silicon | [ARM64 PKG](https://github.com/SyubadubinStudios/NusantaraFishingMadness/releases/download/v0.3.0-preview.3/NusantaraFishingMadness-0.3.0-preview.3-osx-arm64.pkg) |
 | macOS 15+ Intel | [x64 PKG](https://github.com/SyubadubinStudios/NusantaraFishingMadness/releases/download/v0.3.0-preview.3/NusantaraFishingMadness-0.3.0-preview.3-osx-x64.pkg) |
 
+**Android (preview):** build the Play bundle and a side-load APK yourself with `tools/publish-android.ps1`. Needs Android 8.0+, 64-bit and Vulkan; touch controls are included. See the [Android guide](docs/en/android.md) / [panduan Android](docs/id/android.md). On entry-level tablets it currently runs at about 5 FPS.
+
 Preview installers lack trusted publisher signatures; macOS uses an ad-hoc app signature without notarization. See [installation notes and limitations](docs/releases/v0.3.0-preview.3.md) and [SHA256SUMS](https://github.com/SyubadubinStudios/NusantaraFishingMadness/releases/download/v0.3.0-preview.3/SHA256SUMS). Native graphical gameplay has been exercised on Windows; CI installation checks do not establish Linux/macOS graphics compatibility.
 
 ## Jalankan / Run
@@ -80,7 +82,7 @@ Release during attacks and high tension. Sell catches in **Koleksi**, claim ques
 
 ## Development and documentation
 
-`src/NusantaraFishing.Core` contains independent rules; `Desktop` contains Avalonia/ThreeNet rendering; `Server` contains HTTP hosting. Tests live in `tests/`; acceptance/packaging tools in `tools/`; runtime assets and editable sources in `assets/`.
+`src/NusantaraFishing.Core` contains independent rules. `Client` contains the shared Avalonia/ThreeNet game view, rendering and touch controls. `Desktop` is the window host and `Android` the mobile host. `Server` contains HTTP hosting. Tests live in `tests/`; acceptance/packaging tools in `tools/`; runtime assets and editable sources in `assets/`.
 
 Install Git LFS and run `git lfs pull` after cloning; GLB and Blender source files use LFS. For build-only checkouts, `git lfs pull --include="assets/models/**" --exclude=""` fetches only runtime models. Local `.mcp.json`, provider histories and credentials are excluded from Git. Project code uses the repository [MIT license](LICENSE); generated asset provenance is documented separately.
 
@@ -90,4 +92,4 @@ dotnet run --project src/NusantaraFishing.Desktop -c Release --no-build -- --wor
 dotnet run --project src/NusantaraFishing.Desktop -c Release --no-build -- --native-network-test
 ```
 
-GPU commands require an interactive desktop; validation modes use isolated profiles. Read the [English guide](docs/en/guide.md), [panduan Indonesia](docs/id/guide.md), [networking](docs/networking.md), [architecture](docs/architecture.md), [assets](assets/README.md), [license inventory](docs/THIRD-PARTY-NOTICES.md) and [validation record](Progress.md).
+GPU commands require an interactive desktop; validation modes use isolated profiles. Read the [English guide](docs/en/guide.md), [panduan Indonesia](docs/id/guide.md), [Android](docs/en/android.md) / [Android (ID)](docs/id/android.md), [networking](docs/networking.md), [architecture](docs/architecture.md), [assets](assets/README.md), [license inventory](docs/THIRD-PARTY-NOTICES.md) and [validation record](Progress.md).
